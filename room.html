@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" id="meta-desc" content="Explore luxury suites at The Obsidian Crest — refined accommodations with alpine views." />
+  <title id="page-title">Suite | The Obsidian Crest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-room">
+  <header class="header scrolled" id="header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">◆</span>
+        <span class="logo-text">The Obsidian Crest</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#rooms" class="active">Rooms</a></li>
+        <li><a href="index.html#dining">Dining</a></li>
+        <li><a href="index.html#experiences">Experiences</a></li>
+        <li><a href="index.html#gallery">Gallery</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <a href="#room-booking" class="btn btn-nav">Reserve</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Room hero -->
+    <section class="room-hero" id="room-hero">
+      <div class="room-hero-gallery">
+        <button type="button" class="room-hero-main" id="gallery-main" aria-label="View larger image">
+          <img id="gallery-main-img" src="" alt="" />
+          <span class="gallery-view-all" id="gallery-count">View gallery</span>
+        </button>
+        <div class="room-hero-thumbs" id="gallery-thumbs" role="list"></div>
+      </div>
+    </section>
+
+    <!-- Room intro + booking sidebar -->
+    <section class="room-detail section">
+      <div class="container room-detail-grid">
+        <div class="room-detail-main">
+          <nav class="breadcrumb reveal" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html#rooms">Suites</a>
+            <span aria-hidden="true">/</span>
+            <span id="breadcrumb-current">Suite</span>
+          </nav>
+
+          <p class="eyebrow reveal" id="room-tagline">Accommodations</p>
+          <h1 class="room-title reveal" id="room-name">Suite</h1>
+          <p class="room-lead reveal" id="room-lead"></p>
+
+          <div class="room-specs reveal" id="room-specs"></div>
+
+          <div class="room-story reveal">
+            <h2 class="room-section-heading">The suite</h2>
+            <div id="room-description" class="room-description"></div>
+          </div>
+
+          <div class="room-amenities-block reveal">
+            <h2 class="room-section-heading">In-suite amenities</h2>
+            <ul class="room-amenities-list" id="room-amenities"></ul>
+          </div>
+
+          <div class="room-highlights reveal">
+            <h2 class="room-section-heading">Signature details</h2>
+            <div class="highlights-grid" id="room-highlights"></div>
+          </div>
+        </div>
+
+        <aside class="room-sidebar">
+          <div class="room-book-card reveal" id="room-booking">
+            <div class="book-card-price">
+              <span class="price-from">From</span>
+              <span class="price-amount" id="room-price">$0</span>
+              <span class="price-night">/ night</span>
+            </div>
+            <p class="book-card-note" id="room-rate-note">Rates vary by season. Breakfast included.</p>
+
+            <form class="booking-form room-booking-form" id="booking-form" novalidate>
+              <input type="hidden" id="suite" name="suite" value="crest" />
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="checkin">Check-in</label>
+                  <input type="date" id="checkin" name="checkin" required />
+                </div>
+                <div class="form-group">
+                  <label for="checkout">Check-out</label>
+                  <input type="date" id="checkout" name="checkout" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="guests">Guests</label>
+                <select id="guests" name="guests">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5+ Guests</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="name">Full name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@email.com" required />
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Request This Suite</button>
+              <p class="form-note">No charge until confirmed.</p>
+              <p class="form-success" id="form-success" hidden>Thank you. Our concierge will confirm availability shortly.</p>
+            </form>
+
+            <div class="book-card-contact">
+              <p>Prefer to speak with us?</p>
+              <a href="tel:+18005550199">+1 (800) 555-0199</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Full gallery strip -->
+    <section class="room-gallery-section section section-dark">
+      <div class="container">
+        <div class="section-header center">
+          <p class="eyebrow reveal">Visual tour</p>
+          <h2 class="section-title reveal">Inside the suite</h2>
+        </div>
+        <div class="room-full-gallery" id="room-full-gallery"></div>
+      </div>
+    </section>
+
+    <!-- Included with stay -->
+    <section class="room-included section">
+      <div class="container">
+        <div class="section-header center">
+          <p class="eyebrow reveal">Your stay includes</p>
+          <h2 class="section-title reveal">Every reservation</h2>
+        </div>
+        <div class="included-grid" id="room-included"></div>
+      </div>
+    </section>
+
+    <!-- Other suites -->
+    <section class="room-others section section-dark">
+      <div class="container">
+        <div class="section-header center">
+          <p class="eyebrow reveal">Continue exploring</p>
+          <h2 class="section-title reveal">Other suites</h2>
+        </div>
+        <div class="rooms-grid" id="other-suites"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Image gallery">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close gallery">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">›</button>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">◆</span>
+          <span class="logo-text">The Obsidian Crest</span>
+        </a>
+        <p>A sanctuary of dark elegance, carved into the ridgeline.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#rooms">Rooms</a></li>
+          <li><a href="index.html#dining">Dining</a></li>
+          <li><a href="index.html#experiences">Experiences</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Stay</h4>
+        <ul>
+          <li><a href="room.html?suite=crest">Crest Suite</a></li>
+          <li><a href="room.html?suite=obsidian">Obsidian Residence</a></li>
+          <li><a href="room.html?suite=summit">Summit Penthouse</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Journal</a></li>
+          <li><a href="mailto:stay@obsidiancrest.com">Email</a></li>
+          <li><a href="tel:+18005550199">+1 800 555 0199</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 The Obsidian Crest. All rights reserved.</p>
+      <p>Images courtesy of <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+    </div>
+  </footer>
+
+  <script src="rooms-data.js"></script>
+  <script src="script.js"></script>
+  <script src="room.js"></script>
+</body>
+</html>
